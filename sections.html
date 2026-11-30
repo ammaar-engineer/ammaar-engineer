@@ -22,7 +22,7 @@
     --neon-blur-sm:6px;     /* inner halo             */
     --neon-blur:18px;       /* mid halo               */
     --neon-blur-lg:42px;    /* outer halo             */
-    --neon-opacity:0.9;     /* overall intensity      */
+    --neon-opacity:0.55;    /* overall intensity      */
     --neon-spacing:56px;    /* space above / below    */
   }
 
@@ -55,6 +55,14 @@
       0 0 var(--neon-blur)    var(--neon-color),
       0 0 var(--neon-blur-lg) var(--neon-color);
     opacity:var(--neon-opacity);
+  }
+  .divider::after{
+    content:"";position:absolute;left:50%;top:50%;
+    width:8px;height:8px;
+    transform:translate(-50%,-50%) rotate(45deg);
+    background:var(--neon-color);
+    opacity:0.5;
+    box-shadow:0 0 10px var(--neon-color),0 0 20px var(--neon-color);
   }
   @media (prefers-reduced-motion:no-preference){
     .divider{animation:neonPulse 3.6s ease-in-out infinite;}
@@ -102,20 +110,31 @@
   .social a:focus-visible{outline:2px solid var(--text);outline-offset:3px;}
   .social a:active{transform:translateY(1px);}
 
-  /* ---------- facts list ---------- */
-  .facts{list-style:none;margin:0;padding:0;display:grid;gap:14px;}
-  .facts li{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:baseline;}
-  .facts b{color:var(--text);font-weight:600;}
-  .facts span{color:var(--muted);}
-  .facts a{color:var(--text);text-decoration:none;}
-  .facts a:hover{text-decoration:underline;}
-  @media (max-width:520px){.facts li{grid-template-columns:1fr;gap:2px;}}
+  /* ---------- facts table ---------- */
+  .facts-table{border-collapse:collapse;width:100%;}
+  .facts-table tr{border-top:1px solid var(--border);}
+  .facts-table tr:first-child{border-top:none;}
+  .facts-table th{text-align:left;font-weight:600;color:var(--text);width:130px;padding:14px 16px 14px 0;vertical-align:top;white-space:nowrap;}
+  .facts-table td{color:var(--muted);padding:14px 0;vertical-align:top;}
+  .facts-table a{color:var(--text);text-decoration:none;}
+  .facts-table a:hover{text-decoration:underline;}
+  @media (max-width:520px){
+    .facts-table th{width:auto;padding-bottom:2px;}
+    .facts-table td{padding-top:2px;}
+  }
 
-  /* ---------- chips ---------- */
-  .chips{display:flex;flex-wrap:wrap;gap:10px;}
+  /* ---------- marquee ---------- */
+  .marquee{position:relative;overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 80px,#000 calc(100% - 80px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 80px,#000 calc(100% - 80px),transparent 100%);
+  }
+  .marquee-track{display:flex;width:max-content;animation:marquee 34s linear infinite;}
+  .marquee-row{display:flex;gap:14px;padding-right:14px;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion:reduce){.marquee-track{animation:none;}}
   .chip{
     padding:8px 18px;border:1px solid var(--border);border-radius:var(--radius-pill);
-    background:var(--surface);font-size:13px;font-weight:500;color:var(--text);
+    background:var(--surface);font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;
     transition:border-color .2s, box-shadow .2s;
   }
   .chip:hover{border-color:rgba(255,255,255,.32);box-shadow:0 0 14px rgba(255,255,255,.12);}
@@ -156,12 +175,14 @@
   <section class="section">
     <p class="eyebrow">01 — About</p>
     <h2>About me</h2>
-    <ul class="facts">
-      <li><b>Currently</b><span>Learning new stacks and advanced backend systems.</span></li>
-      <li><b>Ask me about</b><span>Anything tech — I'm always picking up something new.</span></li>
-      <li><b>Reach me</b><span><a href="mailto:ammaarfauzaan@gmail.com">ammaarfauzaan@gmail.com</a></span></li>
-      <li><b>Fun fact</b><span>I started coding because of a hobby and never stopped.</span></li>
-    </ul>
+    <table class="facts-table">
+      <tbody>
+        <tr><th>Currently</th><td>Learning new stacks and advanced backend systems.</td></tr>
+        <tr><th>Ask me about</th><td>Anything tech — I'm always picking up something new.</td></tr>
+        <tr><th>Reach me</th><td><a href="mailto:ammaarfauzaan@gmail.com">ammaarfauzaan@gmail.com</a></td></tr>
+        <tr><th>Fun fact</th><td>I started coding because of a hobby and never stopped.</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <div class="divider" role="separator" aria-hidden="true"></div>
@@ -170,26 +191,51 @@
   <section class="section">
     <p class="eyebrow">02 — Tech Stack</p>
     <h2>What I build with</h2>
-    <div class="chips">
-      <span class="chip">JavaScript</span>
-      <span class="chip">TypeScript</span>
-      <span class="chip">React</span>
-      <span class="chip">Next.js</span>
-      <span class="chip">Node.js</span>
-      <span class="chip">Express</span>
-      <span class="chip">NestJS</span>
-      <span class="chip">Tailwind CSS</span>
-      <span class="chip">HTML</span>
-      <span class="chip">CSS</span>
-      <span class="chip">MySQL</span>
-      <span class="chip">MongoDB</span>
-      <span class="chip">Git</span>
-      <span class="chip">Bash</span>
-      <span class="chip">Linux</span>
-      <span class="chip">Docker</span>
-      <span class="chip">Figma</span>
-      <span class="chip">Neovim</span>
-      <span class="chip">VS Code</span>
+    <div class="marquee">
+      <div class="marquee-track">
+        <div class="marquee-row">
+          <span class="chip">JavaScript</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">React</span>
+          <span class="chip">Next.js</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">Express</span>
+          <span class="chip">NestJS</span>
+          <span class="chip">Tailwind CSS</span>
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">MongoDB</span>
+          <span class="chip">Git</span>
+          <span class="chip">Bash</span>
+          <span class="chip">Linux</span>
+          <span class="chip">Docker</span>
+          <span class="chip">Figma</span>
+          <span class="chip">Neovim</span>
+          <span class="chip">VS Code</span>
+        </div>
+        <div class="marquee-row" aria-hidden="true">
+          <span class="chip">JavaScript</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">React</span>
+          <span class="chip">Next.js</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">Express</span>
+          <span class="chip">NestJS</span>
+          <span class="chip">Tailwind CSS</span>
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">MongoDB</span>
+          <span class="chip">Git</span>
+          <span class="chip">Bash</span>
+          <span class="chip">Linux</span>
+          <span class="chip">Docker</span>
+          <span class="chip">Figma</span>
+          <span class="chip">Neovim</span>
+          <span class="chip">VS Code</span>
+        </div>
+      </div>
     </div>
   </section>
 

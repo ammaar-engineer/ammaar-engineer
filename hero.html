@@ -14,7 +14,7 @@
     --plate-border: rgba(255, 255, 255, 0.16);
     --plate-edge: rgba(255, 255, 255, 0.5);
     --bar-top: #ffffff;
-    --bar-bottom: rgba(255, 255, 255, 0.16);
+    --bar-bottom: rgba(255, 255, 255, 0);
     --font-display: "Chakra Petch", system-ui, sans-serif;
   }
 
@@ -65,8 +65,8 @@
     flex: 0 0 15px;
     width: 15px;
     height: calc(var(--h) * 100%);
-    border-radius: 2px;
-    background: linear-gradient(to top, var(--bar-bottom), var(--bar-top));
+    border-radius: 2.6px;
+    background: linear-gradient(to top, var(--bar-bottom), rgba(255, 255, 255, 0.10) 18%, var(--bar-top));
     transform-origin: bottom center;
     transform: scaleY(0.4);
     animation: wave var(--d, 1.7s) ease-in-out infinite;
@@ -86,11 +86,13 @@
     text-align: center;
     padding: clamp(1.4rem, 4vw, 2.4rem) clamp(2rem, 7vw, 4.5rem);
     border-radius: 8px;
-    background: var(--plate);
-    border: 1.5px solid var(--plate-border);
+    background: linear-gradient(to bottom, #0e0e0e 0%, #030303 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow:
       inset 0 1px 0 var(--plate-edge),
-      0 24px 70px rgba(0,0,0,0.6);
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 14px 40px rgba(0,0,0,0.6),
+      0 24px 70px rgba(0,0,0,0.5);
   }
 
   .name {
@@ -111,7 +113,7 @@
     letter-spacing: 0.42em;
     text-indent: 0.42em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: #8f8f8f;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -1,21 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="48" viewBox="0 0 1000 48" role="img" aria-label="Neon white glow section divider">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="48" viewBox="0 0 1000 48" role="img" aria-label="Monochrome glow section divider">
   <defs>
     <linearGradient id="neonFade" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="0.16" stop-color="#ffffff" stop-opacity="0.85"/>
-      <stop offset="0.5" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="0.84" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.16" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="0.84" stop-color="#ffffff" stop-opacity="0.45"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
+    <filter id="halo" x="-5%" y="-400%" width="110%" height="900%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8"/>
+    </filter>
     <filter id="neonGlow" x="-5%" y="-600%" width="110%" height="1300%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="glowInner"/>
-      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="glowOuter"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="glowInner"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="glowOuter"/>
       <feMerge>
         <feMergeNode in="glowOuter"/>
         <feMergeNode in="glowInner"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+    <filter id="dotGlow" x="-400%" y="-400%" width="900%" height="900%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6"/>
+    </filter>
   </defs>
-  <rect x="32" y="22" width="936" height="4" rx="2" fill="url(#neonFade)" filter="url(#neonGlow)"/>
+  <rect x="32" y="20" width="936" height="8" rx="4" fill="url(#neonFade)" opacity="0.10" filter="url(#halo)"/>
+  <rect x="32" y="23" width="936" height="2" rx="1" fill="url(#neonFade)" filter="url(#neonGlow)"/>
+  <rect x="496" y="20" width="8" height="8" transform="rotate(45 500 24)" fill="#ffffff" filter="url(#dotGlow)" opacity="0.5">
+    <animate attributeName="opacity" values="0.3;0.5;0.3" keyTimes="0;0.5;1" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/>
+  </rect>
 </svg>
