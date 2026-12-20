@@ -29,7 +29,7 @@
   <img src="./assets/divider.svg" alt="" width="100%" />
 </div>
 
-### Tech Stack
+### Techs Stack
 
 <div align="center">
   <img src="./assets/tech-stack.svg" alt="Tech stack: JavaScript, TypeScript, React, Next.js, Node.js, Express, NestJS, Tailwind CSS, HTML, CSS, MySQL, MongoDB, Git, Bash, Linux, Docker, Figma, Neovim, VS Code" width="100%" />
