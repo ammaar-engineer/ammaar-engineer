@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/ammaar-engineer"><img src="https://img.shields.io/badge/-GitHub-0a0a0a?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
   <a href="https://www.threads.net/@amarixdev"><img src="https://img.shields.io/badge/-Threads-0a0a0a?style=for-the-badge&logo=threads&logoColor=white" alt="Threads" /></a>
-  <a href="mailto:ammaarfauzaan@gmail.com"><img src="https://img.shields.io/badge/-Email-0a0a0a?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="mailto:ammaardeveloper@gmail.com"><img src="https://img.shields.io/badge/-Email-0a0a0a?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
 
 <div align="center">
