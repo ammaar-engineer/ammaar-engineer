@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-  <em>16-years-old interested in tech — learning efficiently, shipping ideas oftenly, and collaborating with developers.</em>
+  <em>16-years-old interested in tech — learning efficiently, shipping ideas oftenly, and collaborating with developers</em>
 </p>
 
 
