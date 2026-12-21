@@ -6,6 +6,12 @@
   <em>16-year-old interested in tech — learning efficiently, shipping ideas oftenly, and collaborating with developers.</em>
 </p>
 
+Cat
+: Small domesticated feline animal.
+
+Dog
+: Domesticated descendant of the wolf.
+
 <p align="center">
   <a href="https://github.com/ammaar-engineer"><img src="https://img.shields.io/badge/-GitHub-0a0a0a?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
   <a href="https://www.threads.net/@amarixdev"><img src="https://img.shields.io/badge/-Threads-0a0a0a?style=for-the-badge&logo=threads&logoColor=white" alt="Threads" /></a>
