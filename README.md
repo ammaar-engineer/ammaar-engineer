@@ -22,7 +22,7 @@
 | :--- | :--- |
 | **Currently** | learning new stacks and advanced backend systems. |
 | **Ask me about** | anything tech; I'm always picking up something new. |
-| **Reach me** | [ammaarfauzaan@gmail.com](mailto:ammaarfauzaan@gmail.com) |
+| **Reach me** | [ammaardeveloper@gmail.com](mailto:ammaarfauzaan@gmail.com) |
 | **Fun fact** | I started coding because of a hobby. |
 
 <div align="center">
