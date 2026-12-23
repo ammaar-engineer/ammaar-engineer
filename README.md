@@ -24,7 +24,7 @@
 | :--- | :--- |
 | **Currently** | learning new stacks and advanced backend systems. |
 | **Ask me about** | anything tech; I'm always picking up something new. |
-| **Reach me** | [ammaardeveloper@gmail.com](mailto:ammaardeveloper@gmail.com) |
+| **Email me** | [ammaardeveloper@gmail.com](mailto:ammaardeveloper@gmail.com) |
 | **Fun fact** | I started coding because of a hobby. |
 
 <div align="center">
