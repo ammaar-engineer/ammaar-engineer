@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/hero.svg" alt="Ammaar — Hobbyist Developer" width="100%" />
+  <img src="https://raw.githubusercontent.com/ammaar-engineer/ammaar-engineer/main/assets/hero.svg" alt="Ammaar — Hobbyist Developer" width="100%" />
 </div>
 
 <p align="center">
